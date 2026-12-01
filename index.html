@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-page-node-id="Dk5xSDLv0DyjiQ0OA3FGMR">
-<head data-page-node-id="gQKR0AgEpTOLXRFRKTFuGv">
-<meta charset="UTF-8" data-page-node-id="ZruAKtJmIXAHFtP6uU4Kdz">
-<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="ijFanRch8w6ANEVKhmTPiH">
+<html lang="zh-CN" data-page-node-id="EdUen8PQbuMMSF3BngUrxR">
+<head data-page-node-id="gNUJDEM1B5xJlZa27fkL88">
+<meta charset="UTF-8" data-page-node-id="KK42uKoaWATdALb5rV10Rn">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="GeMIJxNJV3zcWctnwRDgxo">
 <title>NBGaming BP 助手 · 26.23</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2315181d'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-size='16' font-weight='800' fill='%23fff' font-family='sans-serif'%3ENB%3C/text%3E%3C/svg%3E" data-page-node-id="39Qbw1QX0hTABfq6mbhdtM">
-<meta name="description" content="NBGaming 英雄联盟 BP 助手：多人联机 BP，实时推荐英雄，基于 26.23 版本排位数据。" data-page-node-id="1FcdIyTmkkEVKi6DOi8La3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2315181d'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-size='16' font-weight='800' fill='%23fff' font-family='sans-serif'%3ENB%3C/text%3E%3C/svg%3E" data-page-node-id="pZjAY9GxXZBZzT1WChMZ9b">
+<meta name="description" content="NBGaming 英雄联盟 BP 助手：多人联机 BP，实时推荐英雄，基于 26.23 版本排位数据。" data-page-node-id="74T7MaEE0mb8AEXGFU0erB">
 <style>
 :root{
   --bg:#fbfbfc; --card:#fff; --line:#e7e9ee; --line-2:#eef0f4;
@@ -232,6 +232,50 @@ body.in-room .roombar.multi{display:flex}
 .cmb-wr.dn{color:#c2414a}
 .cmb-empty{font-size:11.5px;color:var(--muted-2);padding:10px 2px;line-height:1.6}
 
+/* 推算区：视觉上必须和实测区明显区分，不能让人误当成实测数据 */
+.inf{
+  display:inline-block;font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px;
+  background:#fff7e6;color:#a16207;border:1px solid #fbe3b0;
+  letter-spacing:.02em;vertical-align:1.5px;white-space:nowrap
+}
+.inf-box{
+  border:1px dashed #e6d5ae;background:#fffdf6;border-radius:10px;
+  padding:10px 11px;margin-bottom:10px
+}
+.inf-hd{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.inf-hd b{font-size:11.5px;font-weight:600}
+.inf-main{display:flex;align-items:flex-end;gap:9px}
+.inf-val{font-size:23px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#8a5a00}
+.inf-unit{font-size:12px;font-weight:600;color:#8a5a00;margin-left:-5px}
+.inf-rng{font-size:10px;color:#9a8b6a;line-height:1.4;margin-bottom:1px}
+.inf-bar{position:relative;height:5px;border-radius:3px;background:#f4ecdb;margin:9px 0 3px}
+.inf-bar i{position:absolute;top:0;bottom:0;background:#eed49a;border-radius:3px}
+.inf-bar em{
+  position:absolute;top:-2.5px;width:2px;height:10px;background:#8a5a00;
+  border-radius:1px;transform:translateX(-1px)
+}
+.inf-bar .base{position:absolute;top:-1px;bottom:-1px;width:1px;
+  background:#c9bda4;transform:translateX(-0.5px)}
+.inf-scale{display:flex;justify-content:space-between;font-size:9px;color:#b9aa8c}
+.inf-scale .b50{color:#a2957a}
+.inf-pairs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.inf-pill{font-size:9.5px;padding:2px 6px;border-radius:4px;background:#f7f4ec;color:#7d6e50;line-height:1.5}
+.inf-pill.dn{background:#fdf1f1;color:#b4575e}
+.inf-foot{font-size:10px;color:#9a8b6a;line-height:1.55;margin-top:7px}
+.inf-warn{
+  font-size:10px;color:#b4575e;background:#fdf3f3;border-radius:5px;
+  padding:4px 7px;margin-top:7px;line-height:1.5
+}
+.inf-c{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;
+  border:1px solid #ece2cb;background:#fffdf6;margin-bottom:5px}
+.inf-c .cmb-av .ava{width:24px;height:24px}
+.inf-c .mid{flex:1;min-width:0}
+.inf-c .mid b{font-size:11.5px;font-weight:600;display:block;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inf-c .mid i{font-style:normal;font-size:9.5px;color:#a2957a}
+.inf-c .val{font-size:13px;font-weight:700;letter-spacing:-.02em;color:#8a5a00;flex:none}
+.inf-c .val em{font-style:normal;display:block;font-size:9px;font-weight:500;color:#b9aa8c;text-align:right}
+
 /* 权重抽屉 */
 .mask{position:fixed;inset:0;background:rgba(20,23,28,.22);opacity:0;pointer-events:none;transition:.18s;z-index:8}
 .mask.on{opacity:1;pointer-events:auto}
@@ -353,166 +397,166 @@ body.in-room .lobby{display:none}
 }
 </style>
 </head>
-<body data-page-node-id="BiX0QcimDVZbgbUNQ3Y1Rk">
+<body data-page-node-id="LDfiQClYqyDQtD20r5KDoy">
 
 <!-- 大厅 -->
-<div class="lobby" id="lobby" data-page-node-id="ICCoJRBdKzKnXyOYK1adsE">
-  <div class="lobby-in" data-page-node-id="DMtuLrWX0Fa6Hjo0RzVIoN">
-    <div class="lobby-hd" data-page-node-id="JNuMsDXxOvUDxkWaFpvPGB">
-      <svg class="lmark" viewBox="0 0 40 40" role="img" aria-label="NBGaming" data-page-node-id="RSfTDVRaZXSH9MwzG3NWha">
-        <rect width="40" height="40" rx="10" fill="#15181d" data-page-node-id="Kc15sXZ4A3lqRF3EabOeXR"/>
-        <rect x="8" y="29.5" width="24" height="2.5" rx="1.25" fill="#2f6fed" data-page-node-id="cYHddP1UVrDUEev4QFDRuk"/>
-        <text x="20" y="25" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="-0.6" fill="#ffffff" data-page-node-id="SghbL3N5GtVpn3ynW0QmUo">NB</text>
+<div class="lobby" id="lobby" data-page-node-id="fdHjPgNOzBnzyGlztkFaen">
+  <div class="lobby-in" data-page-node-id="bCvF2ZUL2ssdTrZWAFgfoT">
+    <div class="lobby-hd" data-page-node-id="qGrW8Se2Mj15hLZ0UIjA1U">
+      <svg class="lmark" viewBox="0 0 40 40" role="img" aria-label="NBGaming" data-page-node-id="EbzyojLipS2tnYkpA2exwp">
+        <rect width="40" height="40" rx="10" fill="#15181d" data-page-node-id="eOIsZxGjStq9lubfAqZrTv"/>
+        <rect x="8" y="29.5" width="24" height="2.5" rx="1.25" fill="#2f6fed" data-page-node-id="ozHIZfJZyFtPIS2G31IXo5"/>
+        <text x="20" y="25" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="-0.6" fill="#ffffff" data-page-node-id="IoKJkzVSlDIZAmcOrX3GmA">NB</text>
       </svg>
-      <div class="bname" data-page-node-id="QoA8xct3qXlVltLcCOsHiS">NB<em data-page-node-id="0Ib7mdbs8OF8ytQW5h8KSe">Gaming</em></div>
-      <h1 data-page-node-id="fojAS3bmNACrBeAuoTOWHr">英雄联盟 BP 助手</h1>
-      <p data-page-node-id="0Jy3Rz7iGEeSFIuLcTz4Kq">多人联机 BP · 按 26.23 版本排位数据实时推荐</p>
+      <div class="bname" data-page-node-id="G4Ajf1i2moWyHZQYDaRTX2">NB<em data-page-node-id="JxHz2OdoN6wtYnYxXE8V6V">Gaming</em></div>
+      <h1 data-page-node-id="sGna3ZwtNk3ROAwDmxanPO">英雄联盟 BP 助手</h1>
+      <p data-page-node-id="u6jLR2ggSRJyDUST7tOE5T">多人联机 BP · 按 26.23 版本排位数据实时推荐</p>
     </div>
 
-    <div id="lobbyMain" data-page-node-id="NLJGMuzFMES6vURjXJmkFY">
-      <div class="opts" data-page-node-id="1UXBgY3vyBb7igcT4DKGAi">
-        <div class="opt" data-page-node-id="krntGVqI1Nj57zPSOxw8E9">
-          <h2 data-page-node-id="RDRLnKqDU25mSnQcr1Gm86">创建房间</h2>
-          <p class="sub" data-page-node-id="GhXeKOaTFekfgWggmTEryF">生成一个房间代码，把它发给队友或对手，他们在自己电脑上输入即可同步看到每一次 Ban 和 Pick。</p>
-          <div class="field" data-page-node-id="WDeiWIjLuw2CT5E6CLdjzU">
-            <label data-page-node-id="GzHJCmFCpCEzkawYm67m99">你的昵称</label>
-            <input class="txt" id="hostName" maxlength="12" placeholder="例如：教练" data-page-node-id="M2FMX545lZ7nfLyMVEzw27">
+    <div id="lobbyMain" data-page-node-id="VgvGiCKRge5woue7tkfZrU">
+      <div class="opts" data-page-node-id="36d3JMvtE9JaqULXXz9yaE">
+        <div class="opt" data-page-node-id="LtsrJTxu9aC5cwXpZ7efHm">
+          <h2 data-page-node-id="5BFNvSoJFL4jGVsu5GS90J">创建房间</h2>
+          <p class="sub" data-page-node-id="XX0WoBE1Qx83Y45IEswhV2">生成一个房间代码，把它发给队友或对手，他们在自己电脑上输入即可同步看到每一次 Ban 和 Pick。</p>
+          <div class="field" data-page-node-id="x1z1fOyiSx9DRb7KnrrY6T">
+            <label data-page-node-id="BgMUUobuDwBgD8QEjJmNHc">你的昵称</label>
+            <input class="txt" id="hostName" maxlength="12" placeholder="例如：教练" data-page-node-id="cv9E67xfMVg8DiWYgT7GyR">
           </div>
-          <button class="btn primary" id="createBtn" style="margin-top:auto" data-page-node-id="mhrTQ369GD7HoGqvdL5gzi">创建房间</button>
-          <div class="phaseline" id="createPhase" data-page-node-id="IcAASQ2PAQeLT6UKRBsltS"></div>
+          <button class="btn primary" id="createBtn" style="margin-top:auto" data-page-node-id="rlBDN3vqHIPMNAJamZhHyr">创建房间</button>
+          <div class="phaseline" id="createPhase" data-page-node-id="WH72vd0GtEmB2UmViLXg9F"></div>
         </div>
 
-        <div class="opt" data-page-node-id="7HouUHGVLy0YDO6XS6kEqX">
-          <h2 data-page-node-id="HG1mv8r3lGN7sjZ2j5rXJe">加入房间</h2>
-          <p class="sub" data-page-node-id="xEpmtbJsgeWEWjL62PJTNe">输入房主给你的 6 位代码。进房后所有人的 BP 面板实时同步，推荐会按你当前的视角计算。</p>
-          <div class="field" data-page-node-id="M7VXlaDbNaHJhmUl4FQ7Eq">
-            <label data-page-node-id="2vtlczX3GUy453RcMwllif">你的昵称</label>
-            <input class="txt" id="joinName" maxlength="12" placeholder="例如：中单" data-page-node-id="wEOvbLIubGD8njeQML10JY">
+        <div class="opt" data-page-node-id="lG7gB70Yg1GMjTobRVFiDV">
+          <h2 data-page-node-id="c595k5uVE7ecwAF4jdv3oX">加入房间</h2>
+          <p class="sub" data-page-node-id="3i8zhkraiK4NQo9ByfLRaX">输入房主给你的 6 位代码。进房后所有人的 BP 面板实时同步，推荐会按你当前的视角计算。</p>
+          <div class="field" data-page-node-id="MESzEBZtZHPOVyXAFpV5YQ">
+            <label data-page-node-id="rGjEW3IfONXP8qVaMCf4sS">你的昵称</label>
+            <input class="txt" id="joinName" maxlength="12" placeholder="例如：中单" data-page-node-id="QWB3Srd1RrXHvUMDsODF3t">
           </div>
-          <div class="field" data-page-node-id="CuM75Hd7t1cA5dx72fmDDt">
-            <label data-page-node-id="O3E3ZdH1COSSkfgFuDL0tV">房间代码</label>
-            <input class="txt" id="codeInput" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false" data-page-node-id="XnkZszHSBJHSHePdyQycz5">
+          <div class="field" data-page-node-id="LbKuEAYR8zitRHDhdtDjnR">
+            <label data-page-node-id="1SzEqKs2yhRGMf6bEnuFqG">房间代码</label>
+            <input class="txt" id="codeInput" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false" data-page-node-id="8N98LVTDgyGHDZQ0o6G7A1">
           </div>
-          <button class="btn primary" id="joinBtn" data-page-node-id="ScgnXW1Q1UIElGs3030jbB">加入房间</button>
-          <div class="phaseline" id="joinPhase" data-page-node-id="TDeNyAYeY9gdB4zeMLEWtI"></div>
+          <button class="btn primary" id="joinBtn" data-page-node-id="3fo4y6ADWoh91jyOQUwfSd">加入房间</button>
+          <div class="phaseline" id="joinPhase" data-page-node-id="DkZLi2smztut86mHpcys1I"></div>
         </div>
       </div>
-      <div class="errline" id="lobbyErr" data-page-node-id="nH117FGV6So3IVVaDzS0cm"></div>
-      <div class="lobby-foot" data-page-node-id="nXOaqAx25lw84cJguxCGnv">
-        <button class="linkbtn" id="soloBtn" data-page-node-id="1nuKllSmDJyiKfHFmHQlBP">先单人试用，不联机</button>
+      <div class="errline" id="lobbyErr" data-page-node-id="fDqdzyopwxEnHhlMJEihej"></div>
+      <div class="lobby-foot" data-page-node-id="25DALk7yYrZ67eLHL8iG4i">
+        <button class="linkbtn" id="soloBtn" data-page-node-id="dUNIwD7wXrKWz1eSfRPN5L">先单人试用，不联机</button>
       </div>
     </div>
 
-    <div class="codebox" id="codeBox" data-page-node-id="ipZdkqWLlbJ4X2HKEHEvgg">
-      <div class="lb" data-page-node-id="OdLWp4R8zCnpwuPFLnKEu2">房间已创建，把代码发给队友</div>
-      <div class="code-big" id="codeBig" data-page-node-id="TsUTLhj6jrlAWC6Vz0PyxZ">------</div>
-      <div class="hint" id="codeHint" data-page-node-id="nxSD229bcPC6ED2EmLX38p">等待其他人加入…</div>
-      <div class="acts" data-page-node-id="5bq61idm1etSlH5CSOXTRh">
-        <button class="btn primary" id="enterBtn" data-page-node-id="skTToFyVCJvBsrZO7O9beo">进入 BP 面板</button>
-        <button class="btn" id="copyCodeBtn" data-page-node-id="JhzPfT6WkdC6Aa7zsC9SpW">复制代码</button>
-        <button class="btn" id="copyLinkBtn" data-page-node-id="Ltp9RM7Fq9zLRek9AimtmL">复制邀请链接</button>
+    <div class="codebox" id="codeBox" data-page-node-id="bUHIxVujDlFIuKRRt6dwCH">
+      <div class="lb" data-page-node-id="C7WqtHgS8xF7EBekA9BHUW">房间已创建，把代码发给队友</div>
+      <div class="code-big" id="codeBig" data-page-node-id="yQFrq1jAspLHoDKRJ95vOF">------</div>
+      <div class="hint" id="codeHint" data-page-node-id="J3AMntgDTKRhQGiYNvAZ6C">等待其他人加入…</div>
+      <div class="acts" data-page-node-id="q2VAJ9i08Bz7DnCBHcjNbp">
+        <button class="btn primary" id="enterBtn" data-page-node-id="Puwm5ynrovYkEjgjLVENwH">进入 BP 面板</button>
+        <button class="btn" id="copyCodeBtn" data-page-node-id="YAuzzMdSKiP6Ys0ALly1Ex">复制代码</button>
+        <button class="btn" id="copyLinkBtn" data-page-node-id="mp92UESPFzRfVyYQiuOwwk">复制邀请链接</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- 主界面 -->
-<div class="wrap" data-page-node-id="GInWejBGAfY7DxJB80fPif">
-  <header class="hd" data-page-node-id="QATAe27Bbtw66M2oCRZ2DZ">
-    <a class="brand" href="#" id="brandHome" title="返回大厅" data-page-node-id="2gdue9lvZXqbcPHrrfh1yx">
-      <svg class="lmark" viewBox="0 0 40 40" role="img" aria-label="NBGaming" data-page-node-id="5xejFoOirCLr2sAhDrjOTq">
-        <rect width="40" height="40" rx="10" fill="#15181d" data-page-node-id="pk2gfKzedqdmGlBc7qa9cm"/>
-        <rect x="8" y="29.5" width="24" height="2.5" rx="1.25" fill="#2f6fed" data-page-node-id="jmQ8x23v62ZT2RDllDZ9sM"/>
-        <text x="20" y="25" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="-0.6" fill="#ffffff" data-page-node-id="GqFbE9cqEDQBgaTv0dFKbs">NB</text>
+<div class="wrap" data-page-node-id="oswbIUNf2Gby9P0YE1iQVx">
+  <header class="hd" data-page-node-id="ApFtrikQmne0EpRv9mosRz">
+    <a class="brand" href="#" id="brandHome" title="返回大厅" data-page-node-id="WuusXPiffQCQXFEikep7Ql">
+      <svg class="lmark" viewBox="0 0 40 40" role="img" aria-label="NBGaming" data-page-node-id="PUeO6KEf9G8DrQjF71XaQM">
+        <rect width="40" height="40" rx="10" fill="#15181d" data-page-node-id="ocg0JZXDiQmFMIXntdxoZP"/>
+        <rect x="8" y="29.5" width="24" height="2.5" rx="1.25" fill="#2f6fed" data-page-node-id="ypE0GX5LMq0GEsH5Tckf3A"/>
+        <text x="20" y="25" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="-0.6" fill="#ffffff" data-page-node-id="McKjnp04buDya60nxH9qxy">NB</text>
       </svg>
-      <div data-page-node-id="HS5Bk80RBzioCM2TkUipAm">
-        <div class="bwrap" data-page-node-id="7bEwFHJdYv2SY7oNANmral">
-          <span class="bname" data-page-node-id="FDHXc4YcKu7YHCYP0wskAg">NB<em data-page-node-id="AI0XDuvwI0uF4CkCzdaOkX">Gaming</em></span>
-          <span class="bsep" data-page-node-id="ataDAcu47nYrt32JrSDoHM"></span>
-          <span class="btool" data-page-node-id="I59cmxyIHrhYW6IhwqWtLd">BP 助手</span>
-          <span class="ver" data-page-node-id="ygi8hyhZ86UCYRxhYqCPCS">26.23</span>
+      <div data-page-node-id="OqR0MqU9cUhyD75HIfLgTV">
+        <div class="bwrap" data-page-node-id="uVW6jqiidDu5nPDE0vVfEu">
+          <span class="bname" data-page-node-id="7s4o39IJ3xUdDzbh2nbgbl">NB<em data-page-node-id="EWq0SGLGTvF2Vovn3673GA">Gaming</em></span>
+          <span class="bsep" data-page-node-id="I7mRhGoD3dVuyGbj7oOCo4"></span>
+          <span class="btool" data-page-node-id="yVpxMJC6hqiLZ2gafaJmZZ">BP 助手</span>
+          <span class="ver" data-page-node-id="LLuMMCmrY5E2NGH5ZQg56b">26.23</span>
         </div>
-        <p class="meta" data-page-node-id="CKGGWJPUo9Pv6QKUT4emzr">Emerald+ 排位数据 · 对位 9,151 条 · 组合 1,555 条</p>
+        <p class="meta" data-page-node-id="hgI7A3n23dSKnnt9vB0uRQ">Emerald+ 排位数据 · 对位 9,151 条 · 组合 1,555 条</p>
       </div>
     </a>
-    <div class="hd-actions" data-page-node-id="oy6JNoVEZ8OvGfxQVNDLAP">
-      <button class="btn" id="undoBtn" data-page-node-id="7xllYBzHQSfB1p7jYKQq1R">撤销</button>
-      <button class="btn" id="clearBtn" data-page-node-id="pSiUm7TwczVfHgH5AtAxPv">清空</button>
-      <button class="btn primary" id="wBtn" data-page-node-id="dBcIfgnubkmjuwPTiSYjdK">推荐权重</button>
-      <button class="btn" id="leaveBtn" style="display:none" data-page-node-id="F1eUhkEdX256BWuAaNloVy">退出房间</button>
+    <div class="hd-actions" data-page-node-id="HFVGdgz1NSlrXpQ1QGM2QP">
+      <button class="btn" id="undoBtn" data-page-node-id="mj0K4YKQdZHCc4JEI9UGyT">撤销</button>
+      <button class="btn" id="clearBtn" data-page-node-id="FDj2Hf4necARoU4gEaNbeV">清空</button>
+      <button class="btn primary" id="wBtn" data-page-node-id="xWiuNc7XWGY2LKjBkE3MbF">推荐权重</button>
+      <button class="btn" id="leaveBtn" style="display:none" data-page-node-id="8kXP9CrqYVdlHPD3uS1eZ1">退出房间</button>
     </div>
   </header>
 
-  <div class="roombar multi" id="roombar" data-page-node-id="IEXq2kGxSRTcCEFpYnFlXj">
-    <div class="rcode" data-page-node-id="x2p4FcZO0XeFR7kT4bzJyR">
-      <span class="rlab" data-page-node-id="8KsZxQ6Chb5ZftvOwi6UzI">房间</span>
-      <b id="roomCodeTxt" data-page-node-id="1wmHOb91s4yq4QSsg5JhWZ">------</b>
-      <button class="iconbtn" id="copyCode2" data-page-node-id="Az3rRrcOSXGN258mWeUnD6">复制代码</button>
-      <button class="iconbtn" id="copyLink2" data-page-node-id="0Q5nBjMFH2eopR2v1mvlbp">邀请链接</button>
+  <div class="roombar multi" id="roombar" data-page-node-id="4AADUO9wXermwObNLHs01p">
+    <div class="rcode" data-page-node-id="NwtA7MAD1LuRLZr48wBscr">
+      <span class="rlab" data-page-node-id="mYDwc3wdf62qyOZExB3ECp">房间</span>
+      <b id="roomCodeTxt" data-page-node-id="JVHUvSHTjr9OGEDuvFAiE2">------</b>
+      <button class="iconbtn" id="copyCode2" data-page-node-id="chkonIWLk5YV7J4evOfMon">复制代码</button>
+      <button class="iconbtn" id="copyLink2" data-page-node-id="r1UZlaRblvftlADpX8BllY">邀请链接</button>
     </div>
-    <span class="pill" id="connPill" data-page-node-id="Yis2seZtNoVazhLxMkFVNU"><i data-page-node-id="YU0uyTfGyL3dVs1tPLz6cf"></i><span id="connTxt" data-page-node-id="yhOA0nulW5n67ZeFEuXdMM">未连接</span></span>
-    <div class="rmem" id="rmem" data-page-node-id="5sptB3HME25Q7d5UtronGz"></div>
+    <span class="pill" id="connPill" data-page-node-id="tJhKZLS72JoYd47kqeP093"><i data-page-node-id="WmTGwbAFNWf5kaw5A4VMhJ"></i><span id="connTxt" data-page-node-id="BHniIqK7p192qkSClcgkna">未连接</span></span>
+    <div class="rmem" id="rmem" data-page-node-id="JILYikqtNx9aPWCckwdDnp"></div>
   </div>
 
-  <div class="grid" data-page-node-id="jJV1jqQv5STdJlU5HAY2aU">
-    <aside class="panel" data-page-node-id="ETyOTSHV2Rk7R2zkKThrL0">
-      <div class="panel-hd" data-page-node-id="FBwZJXGO2jPx0W2d491W5s"><h2 data-page-node-id="KOGboALi7cGGM9MMxNxNIo">英雄池</h2><span id="poolCount" data-page-node-id="PmaUHQZr73rI31KXikIbRX"></span></div>
-      <input id="q" type="text" placeholder="搜索英雄名" data-page-node-id="LLOF7zik7UJj18j93X3yqD">
-      <div class="chips" id="chips" data-page-node-id="ykqGZNkiZnj3zeyxIDUwAR"></div>
-      <div class="pool-grid" id="pool" data-page-node-id="e7GyWOiIesczs3VZB6Ud6f"></div>
+  <div class="grid" data-page-node-id="hlqNgeEUaUAGU0lcYmF80D">
+    <aside class="panel" data-page-node-id="nnvnsiu81I1JTyL74wE1A8">
+      <div class="panel-hd" data-page-node-id="0EHy6aUBq3qG3FF1tn5Hmy"><h2 data-page-node-id="SPzWa4k4enyzJRliW0ssHT">英雄池</h2><span id="poolCount" data-page-node-id="7uHSs3DJFqOgxnLH4zSZsW"></span></div>
+      <input id="q" type="text" placeholder="搜索英雄名" data-page-node-id="sGqE1ImwgpAgMUhguU6bZh">
+      <div class="chips" id="chips" data-page-node-id="Apdt6j5HlXY7BflVCfKsH5"></div>
+      <div class="pool-grid" id="pool" data-page-node-id="HZNJFMVF4vXVfyw40AbXbw"></div>
     </aside>
 
-    <section class="panel" data-page-node-id="s0IEiwGUEdmq2bEptAyPWy">
-      <div class="panel-hd" data-page-node-id="jrb19vNDO55xhQBwxLgHu1">
-        <h2 data-page-node-id="ouDGc0Eub58L06THiMUtct">BP 面板</h2>
-        <div class="turn" id="turn" data-page-node-id="G8NWt2xkCM4SYgR8Z2MfEB"></div>
+    <section class="panel" data-page-node-id="0TkgkEoKpT7BiYb5YIbB0A">
+      <div class="panel-hd" data-page-node-id="mHOrf3N30g0keDqAfdhnRC">
+        <h2 data-page-node-id="pSEEuAlEcHDO1WJuiiLbtA">BP 面板</h2>
+        <div class="turn" id="turn" data-page-node-id="vsrmyNbmZsxiBPKjVGUOPE"></div>
       </div>
-      <div class="bans" id="bans" data-page-node-id="DFLQtqPazHNTIEAw7eXMIv"></div>
-      <div class="teams" data-page-node-id="tlnpamuxx9USItvgNXj6zS">
-        <div class="team blue" id="teamBlue" data-page-node-id="CgZmH50EYEPyy09riSIv3I"></div>
-        <div class="team red" id="teamRed" data-page-node-id="95kcjkDEGm4Y6B40GCGBvT"></div>
+      <div class="bans" id="bans" data-page-node-id="jiUICC0VdQGuv1RIXhOQLX"></div>
+      <div class="teams" data-page-node-id="4JThx8JA1vECOx5U5Y6PI0">
+        <div class="team blue" id="teamBlue" data-page-node-id="h7OFbKKIUNLjpVkMDlca7P"></div>
+        <div class="team red" id="teamRed" data-page-node-id="alPYZo4VB8MSz8X0EeEitz"></div>
       </div>
     </section>
 
-    <aside class="panel" data-page-node-id="ZeB7wk3GClJxELT7nF47cM">
-      <div class="panel-hd" data-page-node-id="RtC7Zu60COwjyX8ikgd72R"><h2 id="rpanelTitle" data-page-node-id="DC2z3UZonKEjTtXlut7Hw4">实时推荐</h2><span id="recTitle" data-page-node-id="Wob4viiBC3I4Xa0EPDCtoR">未选位</span></div>
-      <div class="tabs" id="rTabs" data-page-node-id="i5MIgPauAnAWQlctpDT7ii">
-        <button class="tab on" data-tab="rec" data-page-node-id="HeiRJ24tmQnQr4U9FIYjTC">推荐</button>
-        <button class="tab" data-tab="combo" data-page-node-id="bxdjsiBT0pprQAJZ3jHzo4">组合</button>
+    <aside class="panel" data-page-node-id="FObaeGVhxhCJga2CYLFFRS">
+      <div class="panel-hd" data-page-node-id="6DOnW86EaDzcEPTCxrE788"><h2 id="rpanelTitle" data-page-node-id="PabYJifDNxcZfnrCxvH2Sw">实时推荐</h2><span id="recTitle" data-page-node-id="oPAvQ7N6amdf8G03RST9Pk">未选位</span></div>
+      <div class="tabs" id="rTabs" data-page-node-id="df6exHCteS74vQRHcvLwCj">
+        <button class="tab on" data-tab="rec" data-page-node-id="j4OpLy2MrR7g1W63HSTs0I">推荐</button>
+        <button class="tab" data-tab="combo" data-page-node-id="pFmuBmVHw5KHyyslbQB5Sp">组合</button>
       </div>
-      <div id="recs" data-page-node-id="GkbJD1FR6hU4iCHHjSU0NW"></div>
-      <div id="combos" style="display:none" data-page-node-id="KUbAKEx0MGRMeFA1tuji9V"></div>
+      <div id="recs" data-page-node-id="A0WwBFPh1KZq0Fh6AKuxpx"></div>
+      <div id="combos" style="display:none" data-page-node-id="KgF2nslAB2Oo6IYCESxecf"></div>
     </aside>
   </div>
 
-  <footer data-page-node-id="bbvDbhRYRsZba9itmcilRP">
-    <b data-page-node-id="GSRsNdL0FxwSbSQPEoYft6">数据来源</b>：26.23 版本 Emerald+ 单双排真实对局（2026-12-01）。英雄强度、分路胜率与对位关系来自 ggez.gg；
-    同队组合（两人搭配）胜率由 ggez.gg 与 op.gg 的 synergy 数据合并而成，覆盖全部五个位置。
-    英雄信息与技能文本来自 Riot Data Dragon 16.23.1。
-    对位胜率只取同分路对局，组合胜率只取同队对局，样本过小的条目已剔除。<br data-page-node-id="nm73vGjUYKy0hSzr0CxNCJ">
-    <b data-page-node-id="WWP4FQvITrUIAJLSHfJQdO">推断部分</b>：跨分路克制、阵容短板（前排/控制/伤害类型）由英雄技能文本关键词与定位标签推导，非官方统计，仅供参考。
-    组合面板里的数值都是实测胜率，不是推算。
+  <footer data-page-node-id="4qhPGRCD8ez6vrroFBRWl6">
+    <b data-page-node-id="S5rJm5qVYNCDCG6ZHiAu8z">实测数据</b>：26.23 版本 Emerald+ 单双排真实对局（2026-12-01）。英雄强度、分路胜率与对位关系来自 ggez.gg；
+    <b data-page-node-id="Pm9k6i8M1amIPe8NnbYs9x">两人</b>同队胜率由 ggez.gg 与 op.gg 的 synergy 数据合并而成，覆盖全部五个位置；
+    英雄信息与技能文本来自 Riot Data Dragon 16.23.1。对位只取同分路对局，组合只取同队对局，样本过小的条目已剔除。<br data-page-node-id="dbOhDAuJHzB12SSq9GECDl">
+    <b data-page-node-id="zicLgxlxrmiclfU9qsREVP">推算部分</b>：<span style="color:#8a5a00" data-page-node-id="tsHl5KFYaS9lM7Btji4qdQ">三人及以上的组合胜率没有公开数据源，是按两两实测结果推导的</span>，
+    页面上带「推算」标记、并给出推算区间，不要当实测值用。
+    跨分路克制、阵容短板（前排/控制/伤害类型）由英雄技能文本关键词与定位标签推导，同样仅供参考。
   </footer>
 </div>
 
-<div class="mask" id="mask" data-page-node-id="UYuzqMHAX0LmEOb5WxsPgx"></div>
-<div class="drawer" id="drawer" data-page-node-id="QL7DNcLUKCfWVvBqmzRPe5">
-  <h3 data-page-node-id="CJxAY1ss7rT8XmwBrlBNWR">推荐权重</h3>
-  <p class="tip" data-page-node-id="nGh6cENSBfCD8ueOFz5QVn">调整四项因子对总分的影响。设置只影响你自己看到的推荐，不会同步给房间里的其他人。</p>
-  <div id="wrows" data-page-node-id="G7ksmNSe9ZcVF90y5Bw62p"></div>
-  <div class="foot" data-page-node-id="oBMW62KTgagtnFVHBIGcfB">
-    <button class="btn" id="wReset" style="flex:1" data-page-node-id="DR6w817fWfEKDZp7S5JW6N">恢复默认</button>
-    <button class="btn primary" id="wClose" style="flex:1" data-page-node-id="d5PZifn1YsuBkwl3bxlUZ9">完成</button>
+<div class="mask" id="mask" data-page-node-id="lPT5jgBvKsVdjzH2Y2xjXY"></div>
+<div class="drawer" id="drawer" data-page-node-id="IaClWEXuUKReHAhxaajPxa">
+  <h3 data-page-node-id="nNyxoNF45TH6LWfoVra62j">推荐权重</h3>
+  <p class="tip" data-page-node-id="kXJbetkoTVo9nShlSx5O2v">调整四项因子对总分的影响。设置只影响你自己看到的推荐，不会同步给房间里的其他人。</p>
+  <div id="wrows" data-page-node-id="ZDCtEgW3Vy18mJffElkjO0"></div>
+  <div class="foot" data-page-node-id="Qh4oXQfwNBZEIOruCmZbfj">
+    <button class="btn" id="wReset" style="flex:1" data-page-node-id="pQ24tRffsbsOz1GaBHNPD7">恢复默认</button>
+    <button class="btn primary" id="wClose" style="flex:1" data-page-node-id="P2dbR0iVHhDBCAY4T3tC7F">完成</button>
   </div>
 </div>
 
-<div class="toast" id="toast" data-page-node-id="iHXmFafqyxKL2lmagIT8iE"></div>
+<div class="toast" id="toast" data-page-node-id="0jKg2QR1zjlOUCsO7Yy72d"></div>
 
-<div class="modal" id="modal" data-page-node-id="ZCglqy4VJ0VTHi7Yj4upgy">
-  <div class="modal-in" data-page-node-id="hXWX5OY2pDPABprNO4AZem">
-    <h3 id="modalTitle" data-page-node-id="ILta32DOhwhaIW7GO3P1NP">连接中断</h3>
-    <p id="modalMsg" data-page-node-id="Semx8U8ftGDHFCHLrEwIjP">房主已离开房间。</p>
-    <button class="btn primary" id="modalBtn" style="width:100%" data-page-node-id="oeykhv3YBzIaNkt195K3Yf">返回大厅</button>
+<div class="modal" id="modal" data-page-node-id="AgmJL2jmJwNr0NOaPX1y7z">
+  <div class="modal-in" data-page-node-id="cIMC2hFEZxfcLN4QWhMKBN">
+    <h3 id="modalTitle" data-page-node-id="LViClj1y9wbVyAoxXp7ER1">连接中断</h3>
+    <p id="modalMsg" data-page-node-id="92MXsAovkabQh9YdM7JyAs">房主已离开房间。</p>
+    <button class="btn primary" id="modalBtn" style="width:100%" data-page-node-id="hjsP9dxvnwvLoTRRwDcja8">返回大厅</button>
   </div>
 </div>
 
@@ -603,9 +647,186 @@ function wrAt(id,mask){
   return best==null? wrOf(id) : best;
 }
 /* 组合预期胜率 = 两人在各自实际位置上的个人胜率均值 */
-function duoExp(a,b,d){
-  return (wrAt(a,d.maskA)+wrAt(b,d.maskB))/2;
+/* 组合预期胜率 = 两人各自胜率的均值。
+   传了 ra/rb 就用「本局实际分配的位置」（这是我们真正在评估的阵容），
+   没传才退回组合掩码里样本最大的位置。
+   两者必须统一：否则兼位英雄（比如能打中也能辅的）算 base 用一个位置、
+   算预期用另一个位置，两人组合的推算值就会和实测值对不上。 */
+function duoExp(a,b,d,ra,rb){
+  var va=ra? wrRole(a,ra) : wrAt(a,d.maskA);
+  var vb=rb? wrRole(b,rb) : wrAt(b,d.maskB);
+  return (va+vb)/2;
 }
+
+/* ================= 三人及以上组合：推算 =================
+   两两胜率是实测的，三人及以上的同队胜率没有公开数据源，只能推。
+   所以这里输出的一切都是**推算值**，页面上必须带「推算」标记。
+
+   模型（可解释，不做黑箱）：
+     base   = 队内各英雄在自己位置上的个人胜率均值
+     delta  = 每对搭配的实测协同量（同队胜率 − 双方位置胜率均值）
+     保守端 = base + 平均 delta        —— 三项协同只算一次，最不激进
+     上限端 = logit 空间线性叠加        —— 假设三方协同互不重叠，最激进
+     中心值 = 两端之间偏保守位置        —— 团队协同存在大量重叠，取 40% 处
+
+   为什么不用「直接累加三个 delta」：那样等于假设三个两两协同完全独立、
+   可以线性叠加，实测上会明显高估（三对 +3% 的搭配不可能真的 +9%）。
+   上限端保留它，是为了让区间不被低估。 */
+var INF_W=0.4;                 // 中心值在上限端区间中的位置
+function logit(p){ p=clamp(p,0.5,99.5)/100; return Math.log(p/(1-p)); }
+function ilogit(x){ return 100/(1+Math.exp(-x)); }
+function wrRole(id,role){
+  var c=CH[id]; if(!c) return 50;
+  var r=c.roles[role]; return r? r.wr : wrOf(id);
+}
+/* list = [{id,role}]，至少 2 人 */
+function teamEstimate(list){
+  var n=list.length;
+  if(n<2) return null;
+  var base=0;
+  list.forEach(function(x){ base+=wrRole(x.id,x.role); });
+  base/=n;
+
+  var total=n*(n-1)/2;                    // 队内总对数
+  var pairs=[], sum=0, nGot=0;
+  for(var i=0;i<n;i++){
+    for(var j=i+1;j<n;j++){
+      var A=list[i], B=list[j], d=duo(A.id,B.id);
+      if(!d||d.g<300){
+        pairs.push({a:A,b:B,none:true});
+        continue;
+      }
+      var exp=duoExp(A.id,B.id,d,A.role,B.role), delta=d.wr-exp;
+      pairs.push({a:A,b:B,d:d,exp:exp,delta:delta});
+      sum+=delta; nGot++;
+    }
+  }
+  if(!nGot) return null;
+  var avgD=sum/nGot;
+
+  var minG=1e9, worst=null;
+  pairs.forEach(function(p){
+    if(p.none) return;
+    if(p.d.g<minG) minG=p.d.g;
+    if(!worst||p.delta<worst.delta) worst=p;
+  });
+
+  /* 保守端：没测到的搭配一律按「中性」算（delta 期望为 0），
+     所以平均协同量要按总对数摊薄，而不是只按测到的那几对。
+     这样 3 对里只测到 1 对时，估计会自然往基准靠，不会假装自己很确定。 */
+  var lo=base+avgD*(nGot/total);
+
+  /* 上限端：把测到的搭配在 logit 空间线性叠加，假设协同完全独立不重叠。
+     这是理论上最激进的外推，仅用来撑开区间上界。 */
+  var Lp=0;
+  pairs.forEach(function(p){ if(!p.none) Lp+=logit(p.d.wr); });
+  var hi=ilogit(Lp-(nGot-1)*logit(base));
+
+  if(hi<lo){ var t=lo; lo=hi; hi=t; }     // 数值兜底，别让区间反了
+
+  var central=lo+(hi-lo)*INF_W;
+
+  /* 置信度：样本量 + 覆盖率共同决定。
+     只测到一小部分搭配时，再大的样本量也说明不了整队。 */
+  var byG = minG>=5000? 3 : (minG>=1500? 2 : 1);
+  var cov = nGot/total;
+  var byCov = cov>=0.75? 3 : (cov>=0.4? 2 : 1);
+  var conf = Math.min(byG, byCov);
+
+  return {
+    base:base, avgD:avgD, lo:lo, hi:hi, central:central,
+    pairs:pairs, got:nGot, total:total,
+    minG:minG, worst:worst, conf:conf,
+    cov:cov, partial: nGot<total
+  };
+}
+function confText(c){ return c===3?"高":(c===2?"中":"低"); }
+
+/* 推算区里的区间条。
+   量程按当前估计值动态取，固定量程会在估计值偏离中心时把整条压扁——
+   比如 41.6% 落在固定 44~60 的左边直接看不见。
+   同时把 50% 基准线画出来，方便一眼看出是高于还是低于均势。 */
+function infRangeBar(est){
+  var d0=Math.min(est.lo,est.central,50)-1.5;
+  var d1=Math.max(est.hi,est.central,50)+1.5;
+  if(d1-d0<6){ var m=(d0+d1)/2; d0=m-3; d1=m+3; }   // 太窄的区间撑开，否则条没意义
+  function pos(v){ return clamp((v-d0)/(d1-d0)*100,0,100); }
+  return '<div class="inf-bar">'+
+    '<span class="base" style="left:'+pos(50)+'%"></span>'+
+    '<i style="left:'+pos(est.lo)+'%;width:'+
+      Math.max(1.5,pos(est.hi)-pos(est.lo))+'%"></i>'+
+    '<em style="left:'+pos(est.central)+'%"></em></div>'+
+    '<div class="inf-scale"><span>'+d0.toFixed(1)+'%</span>'+
+    '<span class="b50">50% 均势</span><span>'+d1.toFixed(1)+'%</span></div>';
+}
+function zhOf(id){ var c=CH[id]; return c? c.zh : id; }
+
+/* 我方 N 人（N≥3）组合的推算卡片 */
+function teamCard(list){
+  var est=teamEstimate(list);
+  if(!est) return "";
+  var n=list.length;
+  var got=est.pairs.filter(function(p){return !p.none;});
+  var h='<div class="inf-box">'+
+    '<div class="inf-hd"><b>我方 '+n+' 人组合</b><span class="inf">推算</span>'+
+      '<span style="flex:1"></span>'+
+      '<span style="font-size:9.5px;color:#b9aa8c">实测 '+est.got+'/'+est.total+
+      ' 对 · 置信 '+confText(est.conf)+'</span></div>'+
+    '<div class="inf-main"><div><span class="inf-val">'+est.central.toFixed(1)+'</span>'+
+      '<span class="inf-unit">%</span></div>'+
+      '<div class="inf-rng">推算区间 '+est.lo.toFixed(1)+'% ~ '+est.hi.toFixed(1)+'%</div></div>'+
+    infRangeBar(est)+
+    '<div class="inf-pairs">'+got.map(function(p){
+      var cls=p.delta<0?" dn":"";
+      return '<span class="inf-pill'+cls+'">'+zhOf(p.a.id)+'+'+zhOf(p.b.id)+' '+
+        p.d.wr.toFixed(1)+'%</span>';
+    }).join("")+'</div>';
+
+  if(est.worst && est.worst.delta<=-0.8){
+    h+='<div class="inf-warn">最弱一环：'+zhOf(est.worst.a.id)+'+'+zhOf(est.worst.b.id)+
+       ' 比双方均值低 '+Math.abs(est.worst.delta).toFixed(1)+' 个点，'+
+       '换成其中一个可能比硬凑更划算。</div>';
+  }
+  h+='<div class="inf-foot">'+
+    (est.partial? '有 '+(est.total-est.got)+' 对没有实测样本，按「无协同」计入——'+
+                  '没数据不等于配合差，只是不知道。'
+                : '全部 '+est.got+' 对搭配都有实测样本。')+
+    ' 算法：以各人位置胜率均值为基准，叠加实测协同量取保守端，'+
+    '到「协同互不重叠」的线性叠加端为止，中心值取两端 40% 处。<br>'+
+    '注意这是<b>这 '+n+' 人</b>的模型值，不是五人整队的胜率；'+
+    '看相对高低，别当绝对预测。</div>'+
+    '</div>';
+  return h;
+}
+
+/* 第 N 人推算：对每个还能补位的英雄，推一遍「他进来之后」的整队胜率 */
+function candidateRank(list,limit){
+  var used=pickedIds(), out=[], need=[];
+  ROLES.forEach(function(r){ if(!state.picks.BLUE[r]) need.push(r); });
+  D.champs.forEach(function(c){
+    if(used[c.id]) return;
+    var role=null, bg=-1;
+    need.forEach(function(r){
+      var rv=c.roles[r];
+      if(rv && rv.g>=600 && rv.g>bg){ bg=rv.g; role=r; }
+    });
+    if(!role) return;
+    var est=teamEstimate(list.concat([{id:c.id,role:role}]));
+    if(!est) return;
+    // 这位英雄与已选每个人之间的实测搭配，用于展示依据
+    var links=[];
+    list.forEach(function(a){
+      var d=duo(c.id,a.id);
+      if(!d||d.g<300) return;
+      links.push({id:a.id,wr:d.wr,delta:d.wr-duoExp(c.id,a.id,d,role,a.role)});
+    });
+    out.push({id:c.id,role:role,est:est,links:links});
+  });
+  out.sort(function(x,y){ return y.est.central-x.est.central; });
+  return out.slice(0,limit||5);
+}
+
+
 function wrOf(id){
   var c=CH[id]; if(!c) return 50;
   var r=c.roles[c.main]; return r? r.wr : 50;
@@ -639,7 +860,7 @@ function scoreSynergy(id,role,allies){
   allies.forEach(function(a){
     var d=duo(id,a.id);
     if(d&&d.g>=300){
-      var exp=duoExp(id,a.id,d), delta=d.wr-exp;
+      var exp=duoExp(id,a.id,d,role,a.role), delta=d.wr-exp;
       var conf=Math.min(1,d.g/2500);
       var v=clamp(delta/3.5,-1,1);
       sum+=v*conf; wsum+=conf;
@@ -885,7 +1106,7 @@ function pairList(list){
     for(var j=i+1;j<list.length;j++){
       var A=list[i], B=list[j];
       var d=duo(A.id,B.id);
-      var exp=d? duoExp(A.id,B.id,d) : (wrOf(A.id)+wrOf(B.id))/2;
+      var exp=d? duoExp(A.id,B.id,d,A.role,B.role) : (wrOf(A.id)+wrOf(B.id))/2;
       var delta=d? Math.round((d.wr-exp)*10)/10 : null;
       out.push({a:A, b:B, d:d, exp:exp, delta:delta});
     }
@@ -914,36 +1135,6 @@ function cmbRow(p){
     '<i>'+duoPos(p.d)+' · '+p.d.g+' 场 · 双方均值 '+p.exp.toFixed(1)+'%</i></div>'+
     '<div class="cmb-wr '+(up?"up":"dn")+'">'+p.d.wr.toFixed(1)+'%'+
     '<em>'+(up?"+":"")+p.delta.toFixed(1)+'</em></div></div>';
-}
-/* 与已选阵容最搭的补位人选：只看真实同队胜率，不看版本强度。
-   只推荐能填上「还空着的位置」的英雄，否则榜上会挤满辅助。 */
-function partnerRank(list,limit){
-  var used=pickedIds(), out=[], need=[];
-  ROLES.forEach(function(r){ if(!state.picks.BLUE[r]) need.push(r); });
-  D.champs.forEach(function(c){
-    if(used[c.id]) return;
-    // 该英雄能打、且我方还空着的位置，按该位置样本量挑一个最好的
-    var bestRole=null, bestG=-1;
-    need.forEach(function(r){
-      var rv=c.roles[r];
-      // 样本太少的位置不算「能打」，否则榜上会出现莫名其妙的冷门走位
-      if(rv && rv.g>=600 && rv.g>bestG){ bestG=rv.g; bestRole=r; }
-    });
-    if(!bestRole) return;
-    var sum=0,n=0,g=0,detail=[];
-    for(var i=0;i<list.length;i++){
-      var d=duo(c.id,list[i].id);
-      if(!d||d.g<300) continue;
-      var exp=duoExp(c.id,list[i].id,d);
-      sum+=d.wr-exp; n++; g+=d.g;
-      detail.push({id:list[i].id,wr:d.wr,g:d.g,delta:d.wr-exp});
-    }
-    if(!n) return;
-    out.push({id:c.id,delta:sum/n,n:n,g:g,detail:detail,
-              role:bestRole,avgWr:sum/n});
-  });
-  out.sort(function(x,y){return y.delta-x.delta;});
-  return out.slice(0,limit||6);
 }
 /* 全库最强的双人组合。
    按组合胜率绝对值排序（「最强」就该看绝对胜率）；
@@ -1012,20 +1203,29 @@ function renderCombos(){
     h+='<div class="cmb-empty">我方只选了 1 个英雄，再选一个就能看到组合胜率。</div>';
   }
 
-  /* 补位搭档榜 */
+  /* 我方 ≥3 人：整队推算 */
+  if(mine.length>=3) h+=teamCard(mine);
+
+  /* 第 N 人推算 */
   if(mine.length>=2 && mine.length<5){
-    var pr=partnerRank(mine,5);
-    if(pr.length){
-      h+='<div class="cmb-hd"><span>补位最搭</span><span>与已选 '+mine.length+' 人</span></div>';
-      h+=pr.map(function(p){
-        var c=CH[p.id], up=p.delta>=0;
-        return '<div class="cmb'+(Math.abs(p.delta)>=0.6?(up?" good":" bad"):"")+'">'+
+    var cr=candidateRank(mine,5);
+    if(cr.length){
+      h+='<div class="cmb-hd"><span>第 '+(mine.length+1)+
+         ' 人推算 <span class="inf">推算</span></span><span>选他之后的整队胜率</span></div>';
+      h+='<div style="font-size:10px;color:#a2957a;margin:-2px 0 7px;line-height:1.5">'+
+         '下面的数值是把候选人和已选 '+mine.length+' 人放一起推出来的，'+
+         '不是实测——三人以上的同队数据没有公开来源。小字是它与已选每个人的实测搭配。</div>';
+      h+=cr.map(function(p){
+        var links=p.links.map(function(t){
+          return zhOf(t.id)+' '+t.wr.toFixed(1)+'%';
+        }).join(" / ");
+        return '<div class="inf-c">'+
           '<div class="cmb-av">'+avatar(p.id)+'</div>'+
-          '<div class="cmb-mid"><b>'+(c?c.zh:p.id)+'</b>'+
-          '<i>'+ROLE_CN[p.role]+' · '+p.detail.map(function(t){
-            var cc=CH[t.id]; return (cc?cc.zh:t.id)+" "+t.wr.toFixed(1)+"%";}).join(" / ")+'</i></div>'+
-          '<div class="cmb-wr '+(up?"up":"dn")+'">'+((up?"+":"")+p.delta.toFixed(1))+
-          '<em>百分点</em></div></div>';
+          '<div class="mid"><b>'+zhOf(p.id)+'</b>'+
+            '<i>'+ROLE_CN[p.role]+' · 实测 '+p.est.got+'/'+p.est.total+' 对'+
+            (links? ' · '+links : '')+'</i></div>'+
+          '<div class="val">'+p.est.central.toFixed(1)+'%'+
+            '<em>±'+((p.est.hi-p.est.lo)/2).toFixed(1)+'</em></div></div>';
       }).join("");
     }
   }
