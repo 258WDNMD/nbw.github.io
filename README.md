@@ -20,13 +20,24 @@
 python data/pack.py          # 一次生成 dist/index.html + 根目录 index.html（两份完全一致）
 ```
 
-数据来自 ggez.gg（26.23 版本，Emerald+ 单双排）。要换版本：
+数据来自两个源（26.23 版本，Emerald+ 单双排）：
+
+| 数据 | 来源 | 说明 |
+|---|---|---|
+| 英雄强度 / 分路胜率 / 对位克制 | ggez.gg | 每英雄每分路约 50 条同分路对位 |
+| 同队双人组合 | ggez.gg + op.gg | ggez 每英雄 8 条，op.gg 每英雄约 40 条且带位置，合并后覆盖全 5 个位置 |
+
+要换版本：
 
 ```bash
-python data/crawl.py main    # 重新抓取英雄页
-python data/build.py         # 合并数据集
+python data/crawl.py main        # 重新抓取英雄页与对位数据
+python data/crawl_synergy.py     # 重新抓取 op.gg 的组合数据（约 10 分钟）
+python data/build.py             # 合并数据集
 python data/pack.py
 ```
+
+`data/crawl_synergy.py` 支持断点续抓：已经下过的页面会直接复用 `data/raw/opgg_syn/` 里的缓存。
+只想验证解析规则时用 `python data/reparse_syn.py`，它不联网，只重新解析本地缓存。
 
 ## 联机是怎么工作的
 
@@ -77,7 +88,9 @@ dist/index.html            ← 同一份构建产物
 site/index.template.html   ← 源码模板
 assets/nbgaming-logo.svg   ← 官方标志，可替换（页面内嵌了同样的图形）
 assets/peerjs.min.js       ← 联机库，构建时内嵌进 HTML
-data/crawl.py              ← 抓取英雄页
+data/crawl.py              ← 抓取英雄页（强度 / 对位 / 少量组合）
+data/crawl_synergy.py      ← 抓取 op.gg 组合数据（支持断点续抓）
+data/reparse_syn.py        ← 不联网，重新解析 op.gg 缓存
 data/build.py              ← 合并数据集 → data/lol-data.json
 data/pack.py               ← 注入模板 → dist/index.html + index.html（两份一致）
 test/mp_server.py          ← 联机自测用的本地服务器
